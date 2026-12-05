@@ -11,7 +11,7 @@ const LEAD_WORDS = ["The", "habit", "you", "want", "to", "quit", "is", "the", "o
 const EMPHASIS_WORDS = ["Guardian", "is", "built", "to", "stop."];
 
 const ROW_A = ["Quiet", "Block", "Focus", "Quiet", "Block", "Focus", "Quiet", "Block", "Focus"];
-const ROW_B = ["Reels", "Ads", "Fortress", "Reels", "Ads", "Fortress", "Reels", "Ads", "Fortress"];
+const ROW_B = ["Reels", "Partner", "Fortress", "Reels", "Partner", "Fortress", "Reels", "Partner", "Fortress"];
 
 const PHONES = [
   {

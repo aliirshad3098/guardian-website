@@ -100,12 +100,12 @@ function DownloadPage() {
 
         <div className="relative mx-auto max-w-[1180px] px-5 py-16 md:px-8 md:py-24">
           <Reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
               GUARDIAN PK / ANDROID
             </p>
 
             <h1 className="mt-5 max-w-3xl text-[clamp(36px,5.4vw,58px)] leading-[1.08]">
-              Get <em className="text-accent">Guardian PK.</em>
+              Get <em className="text-accent-text">Guardian PK.</em>
               <br />
               Take control of your screen.
             </h1>
@@ -192,7 +192,7 @@ function DownloadPage() {
       >
         <div className="mx-auto max-w-[1180px] px-5 py-16 md:px-8 md:py-20">
           <Reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.15em] text-accent">
+            <p className="font-mono text-xs uppercase tracking-[0.15em] text-accent-text">
               DEVICE ACCESS
             </p>
 
@@ -219,7 +219,7 @@ function DownloadPage() {
                     <h3 className="text-[16px] font-medium">
                       {permission.name}
                     </h3>
-                    <p className="mt-1.5 text-xs text-accent">
+                    <p className="mt-1.5 text-xs text-accent-text">
                       {permission.tag}
                     </p>
                   </div>

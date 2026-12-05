@@ -4,11 +4,9 @@ import { useReveal } from "@/hooks/use-reveal";
 export type RevealVariant = "fade" | "scale" | "blur" | "left" | "right";
 
 /**
- * Hidden/visible class pairs per variant. Every variant only ever touches
- * opacity/transform/filter — same GPU-safe rule as the original fade — so
- * this stays consistent with useReveal's reduced-motion handling (that
- * hook still just flips a boolean; the variant only decides what CSS
- * responds to it).
+ * Hidden/visible class pairs per variant. Variants only touch
+ * opacity/transform/filter (GPU-friendly). useReveal just flips a boolean
+ * (and handles reduced motion); the variant decides how the CSS responds.
  */
 const VARIANTS: Record<RevealVariant, { hidden: string; visible: string; transition: string }> = {
   fade: {
@@ -41,14 +39,11 @@ const VARIANTS: Record<RevealVariant, { hidden: string; visible: string; transit
 /**
  * Reveal — wraps content that should animate into view on scroll.
  * Usage: <Reveal><section>...</section></Reveal>
- * For a staggered group (e.g. a grid of cards), pass `delayMs` per item —
- * see index.tsx's `stages.map` for the pattern.
+ * For a staggered group (e.g. a grid of cards), pass `delayMs` per item.
  *
- * `variant` picks the entrance style — defaults to "fade" (the original
- * fade+lift) so existing call sites are unaffected. Use "scale" for cards/
- * tiles, "blur" for hero-adjacent or emphasis moments, "left"/"right" for
- * content that should feel like it's sliding in from a direction (e.g.
- * alternating image/text rows).
+ * `variant` picks the entrance style: "fade" (default, fade + lift), "scale"
+ * for cards/tiles, "blur" for emphasis moments, "left"/"right" for content
+ * sliding in from a side (e.g. alternating image/text rows).
  */
 export function Reveal({
   children,
