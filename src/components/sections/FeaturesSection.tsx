@@ -71,7 +71,7 @@ const sections = [
       "Add as many schedules as you need",
     ],
     image: autoBlockShot,
-    alt: "Guardian Schedule screen with the Auto Blocking toggle and Add Schedule button highlighted",
+    alt: "Guardian Schedule screen with the Auto Blocking toggle and Add Schedule button",
   },
   {
     eyebrow: "Focus",
@@ -83,7 +83,7 @@ const sections = [
       "Works alongside Fortress Mode",
     ],
     image: BlockerShot,
-    alt: "Guardian Blocker showing apps in the list",
+    alt: "Guardian Reels blocker with Instagram, YouTube, Facebook and Snapchat reels switched on",
     reverse: true,
   },
 ];
