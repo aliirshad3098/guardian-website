@@ -238,7 +238,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-const themeScript = `(function(){try{var s=localStorage.getItem('guardian-theme');var t=s||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const themeScript = `(function(){try{var s=localStorage.getItem('guardian-theme');var t=s==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({

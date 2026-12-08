@@ -6,9 +6,8 @@ export function ThemeToggle() {
   useEffect(() => {
     const saved =
       typeof localStorage !== "undefined" ? localStorage.getItem("guardian-theme") : null;
-    const isDark = saved
-      ? saved === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    // Light unless the visitor picked dark with the toggle.
+    const isDark = saved === "dark";
     setDark(isDark);
     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
   }, []);
