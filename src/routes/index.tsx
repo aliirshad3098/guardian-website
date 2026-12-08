@@ -44,7 +44,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Network-level blocking, on-device AI in six languages, Fortress Mode and an accountability partner. Nothing leaves your phone.",
+          "Network-level blocking, on-device AI in English, Urdu and Roman Urdu, Fortress Mode and an accountability partner. Nothing leaves your phone.",
       },
     ],
     links: [{ rel: "canonical", href: "https://guardian.pk/" }],
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/")({
 // Numeric values are counted up on scroll; the rest render as plain text.
 const facts: { n: number | string; decimals?: number; suffix?: string; l: string }[] = [
   { n: 4.6, decimals: 1, suffix: "M+", l: "domains in the local blocklist" },
-  { n: 6, l: "languages the on-device AI understands" },
+  { n: 3, l: "languages the on-device AI understands" },
   { n: "On-device", l: "every search classified locally, not on a server" },
   { n: "24/7", l: "quiet, background protection" },
 ];
