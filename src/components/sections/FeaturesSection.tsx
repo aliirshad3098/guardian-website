@@ -46,7 +46,7 @@ const sections = [
       "Manage every connection from one place",
     ],
     image: partnerAddShot,
-    alt: "Guardian Partner menu with the Add another connection option highlighted",
+    alt: "Guardian Partner menu with the Add another connection option",
   },
   {
     eyebrow: "Accountability",
