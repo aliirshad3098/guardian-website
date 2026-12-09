@@ -136,7 +136,9 @@ export function ShowcaseHero() {
         <div className="mt-16 flex justify-center" style={{ perspective: "1400px" }}>
           <div
             ref={tiltRef}
-            className="flex items-end justify-center gap-4 transition-transform duration-500 ease-out md:gap-6"
+            // On phones the three mockups are wider than the screen, so the row
+            // is zoomed down as a whole; the frames keep their shape.
+            className="flex items-end justify-center gap-4 transition-transform duration-500 ease-out max-sm:[zoom:0.56] md:gap-6"
             style={{ transformStyle: "preserve-3d" }}
           >
             {PHONES.map((phone, i) => (
