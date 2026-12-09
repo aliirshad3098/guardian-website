@@ -18,16 +18,19 @@ const PHONES = [
     src: homeShot,
     alt: "Guardian home screen showing protection active and a clean streak",
     width: "w-[170px] md:w-[210px]",
+    turn: 0,
   },
   {
     src: partnerShot,
     alt: "Guardian Partner app showing protection status and pending approval requests",
     width: "w-[200px] md:w-[250px]",
+    turn: 0,
   },
   {
     src: statsShot,
     alt: "Guardian statistics screen showing weekly blocking activity",
     width: "w-[170px] md:w-[210px]",
+    turn: 0,
   },
 ];
 
@@ -150,8 +153,9 @@ export function ShowcaseHero() {
                 <PhoneMockup
                   src={phone.src}
                   alt={phone.alt}
-                  rotateY={0}
+                  rotateY={phone.turn}
                   rotateX={0}
+                  finish="frame"
                   floatDelay={`${i * 0.9}s`}
                   floatDuration="7s"
                 />

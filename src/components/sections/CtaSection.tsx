@@ -41,7 +41,7 @@ export function CtaSection() {
             />
           </svg>
           <div className="absolute left-1/2 top-10 z-10 w-[230px] -translate-x-1/2">
-            <PhoneMockup src={homeShot} alt="Guardian home screen showing protection active" rotateY={0} rotateX={0} />
+            <PhoneMockup src={homeShot} alt="Guardian home screen showing protection active" rotateY={0} rotateX={0} finish="frame" />
           </div>
         </div>
 
