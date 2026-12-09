@@ -190,7 +190,7 @@ h2 em {
   }
 }
 
-/* ✅ Bento tile — for the "Active Grid" pattern (2026 trend): instead of a
+/* ✅ Bento tile: for the "Active Grid" pattern (2026 trend): instead of a
    flat, uniform grid of same-size cards, tiles vary in size (grid-column/
    row spans set per-tile in the component) and react on hover with a
    gradient-glow border + lift, not just a color change. Distinct from
@@ -239,19 +239,6 @@ h2 em {
   }
 }
 
-
-/* Faint dot/grid texture, masked so it fades out from one corner. */
-@utility grid-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 75% 25%, #000 0%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 60% at 75% 25%, #000 0%, transparent 75%);
-}
 
 @utility magnetic {
   transform: translate(var(--mx, 0), var(--my, 0));

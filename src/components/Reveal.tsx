@@ -37,7 +37,7 @@ const VARIANTS: Record<RevealVariant, { hidden: string; visible: string; transit
 };
 
 /**
- * Reveal — wraps content that should animate into view on scroll.
+ * Reveal: wraps content that should animate into view on scroll.
  * Usage: <Reveal><section>...</section></Reveal>
  * For a staggered group (e.g. a grid of cards), pass `delayMs` per item.
  *

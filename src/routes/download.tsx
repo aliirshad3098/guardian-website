@@ -96,7 +96,6 @@ function DownloadPage() {
     <main>
       {/* Download hero */}
       <section className="relative overflow-hidden">
-        <div aria-hidden className="grid-bg" />
 
         <div className="relative mx-auto max-w-[1180px] px-5 py-16 md:px-8 md:py-24">
           <Reveal>

@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { PhoneMockup } from "@/components/PhoneMockup";
-import { GradientMesh } from "@/components/GradientMesh";
 
 import homeShot from "@/assets/home.jpg";
 import partnerShot from "@/assets/partner.jpg";
@@ -73,7 +72,6 @@ export function ShowcaseHero() {
 
   return (
     <header ref={heroRef} className="relative overflow-hidden">
-      <GradientMesh variant="hero" />
 
       <div className="marquee marquee-top" aria-hidden>
         <div className="marquee-track">

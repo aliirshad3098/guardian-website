@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * useReveal — scroll-triggered reveal via IntersectionObserver.
+ * useReveal: scroll-triggered reveal via IntersectionObserver.
  *
- * - Only ever toggles a boolean (visible/not) — the caller applies
+ * - Only ever toggles a boolean (visible/not); the caller applies
  *   transform/opacity classes, so the actual animation stays on the
  *   GPU-accelerated properties (per web.dev's animation guidance: only
  *   transform and opacity avoid layout recalculation).
  * - Respects prefers-reduced-motion: if the user has that set, this
- *   returns `visible: true` immediately and never observes anything —
+ *   returns `visible: true` immediately and never observes anything,
  *   content just renders in its final state, no motion at all.
- * - Unobserves after the first reveal (one-shot) — cheap, and scroll-reveal
+ * - Unobserves after the first reveal (one-shot), cheap, and scroll-reveal
  *   effects that replay on scroll-up read as visual noise more often than
  *   as polish.
  */
