@@ -122,7 +122,7 @@ export function PhoneMockup({
                 className="pointer-events-none absolute inset-0 h-full w-full select-none"
                 style={{
                   filter:
-                    "drop-shadow(0 40px 40px rgba(15,23,42,0.28)) drop-shadow(0 12px 14px rgba(15,23,42,0.18))",
+                    "drop-shadow(0 0 1px rgba(15,23,42,0.22))",
                 }}
               />
             </div>
