@@ -65,7 +65,7 @@ export function PrivacySection() {
             Your data belongs on your phone.
           </h2>
           <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ink-muted">
-            Guardian is built to protect your focus without turning your private activity into
+            Parhez is built to protect your focus without turning your private activity into
             someone else's data.
           </p>
         </Reveal>

@@ -49,6 +49,15 @@
   color-scheme: light;
 }
 
+/* The logo has one file per theme; show the matching one. */
+.wordmark-dark,
+[data-theme="dark"] .wordmark-light {
+  display: none;
+}
+[data-theme="dark"] .wordmark-dark {
+  display: block;
+}
+
 /* Phone frames are photos of a light phone; dim them a little on the dark theme. */
 [data-theme="dark"] .phone-frame {
   filter: brightness(0.8) contrast(0.96);

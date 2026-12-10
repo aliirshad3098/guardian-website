@@ -15,13 +15,13 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Guardian PK",
+    name: "Parhez",
     url: "https://guardian.pk/",
     operatingSystem: "Android 9 or later",
     applicationCategory: "UtilitiesApplication",
-    description: "Guardian blocks adult content, distracting apps and reels on Android, with schedules and an accountability partner. Free in Pakistan, on your own device.",
+    description: "Parhez blocks adult content, distracting apps and reels on Android, with schedules and an accountability partner. Free in Pakistan, on your own device.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
-    publisher: { "@type": "Organization", name: "Guardian PK", email: "support@guardian.pk" },
+    publisher: { "@type": "Organization", name: "Parhez", email: "support@guardian.pk" },
   },
   {
     "@context": "https://schema.org",
@@ -37,9 +37,9 @@ const jsonLd = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Guardian PK - Quiet content blocking for Android" },
-      { name: "description", content: "Guardian blocks adult content, distracting apps and reels on Android, with schedules and an accountability partner. Free in Pakistan, on your own device." },
-      { property: "og:title", content: "Guardian PK - Quiet content blocking for Android" },
+      { title: "Parhez - Quiet content blocking for Android" },
+      { name: "description", content: "Parhez blocks adult content, distracting apps and reels on Android, with schedules and an accountability partner. Free in Pakistan, on your own device." },
+      { property: "og:title", content: "Parhez - Quiet content blocking for Android" },
       { property: "og:url", content: "https://guardian.pk/" },
       {
         property: "og:description",
@@ -174,7 +174,7 @@ function HomePage() {
                 For when a filter alone isn't enough
               </h2>
               <p className="mt-4 text-ink-muted">
-                Willpower runs out sometimes. These are the tools Guardian has for exactly that
+                Willpower runs out sometimes. These are the tools Parhez has for exactly that
                 moment.
               </p>
             </div>

@@ -1,21 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BrandName } from "@/components/BrandName";
 import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "Download Guardian PK for Android" },
+      { title: "Download Parhez for Android" },
       {
         name: "description",
         content:
-          "Download Guardian PK for Android 9 and above. Install it in minutes, review each permission it needs, and set up protection on your own device safely.",
+          "Download Parhez for Android 9 and above. Install it in minutes, review each permission it needs, and set up protection on your own device safely.",
       },
-      { property: "og:title", content: "Download Guardian PK for Android" },
+      { property: "og:title", content: "Download Parhez for Android" },
       { property: "og:url", content: "https://guardian.pk/download" },
       {
         property: "og:description",
         content:
-          "Install Guardian PK on Android. No account required. Free in Pakistan.",
+          "Install Parhez on Android. No account required. Free in Pakistan.",
       },
     ],
   }),
@@ -34,25 +35,25 @@ const permissions = [
     name: "Usage Access",
     tag: "App control",
     body:
-      "Identifies the foreground app so Guardian can apply your app-blocking and scheduled usage rules.",
+      "Identifies the foreground app so Parhez can apply your app-blocking and scheduled usage rules.",
   },
   {
     name: "Display over other apps",
     tag: "Block screen",
     body:
-      "Allows Guardian to display its blocking screen over other apps when a blocking rule is triggered.",
+      "Allows Parhez to display its blocking screen over other apps when a blocking rule is triggered.",
   },
   {
     name: "Device Admin",
     tag: "Device security",
     body:
-      "Enables the device-administrator capabilities implemented by Guardian. It does not make uninstalling impossible.",
+      "Enables the device-administrator capabilities implemented by Parhez. It does not make uninstalling impossible.",
   },
   {
     name: "VPN",
     tag: "Website filtering",
     body:
-      "Applies Guardian's local domain-filtering rules to help block restricted websites.",
+      "Applies Parhez's local domain-filtering rules to help block restricted websites.",
   },
   {
     name: "Notifications",
@@ -64,30 +65,30 @@ const permissions = [
 
 const apps = [
   {
-    name: "Guardian PK",
+    name: "Parhez",
     tag: "Protection app",
     description: "Filter apps, websites and reels on your own device, with schedules you control.",
     icon: "/apple-touch-icon.png",
-    iconAlt: "Guardian PK app icon",
+    iconAlt: "Parhez app icon",
     specs: [
       { label: "Platform", value: "Android" },
       { label: "Minimum version", value: "Android 9+" },
       { label: "App size", value: "120 MB" },
     ],
-    cta: "Download Guardian PK",
+    cta: "Download Parhez",
   },
   {
-    name: "Guardian Partner",
+    name: "Parhez Partner",
     tag: "Accountability app",
     description: "Support someone you care about. See protection status and approve change requests.",
     icon: "/partner-icon.png",
-    iconAlt: "Guardian Partner app icon",
+    iconAlt: "Parhez Partner app icon",
     specs: [
       { label: "Platform", value: "Android" },
       { label: "Minimum version", value: "Android 9+" },
       { label: "App size", value: "20 MB" },
     ],
-    cta: "Download Guardian Partner",
+    cta: "Download Parhez Partner",
   },
 ];
 
@@ -100,17 +101,17 @@ function DownloadPage() {
         <div className="relative mx-auto max-w-[1180px] px-5 py-16 md:px-8 md:py-24">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
-              GUARDIAN PK / ANDROID
+              PARHEZ / ANDROID
             </p>
 
             <h1 className="mt-5 max-w-3xl text-[clamp(36px,5.4vw,58px)] leading-[1.08]">
-              Get <em className="text-accent-text">Guardian PK.</em>
+              Get <em className="text-accent-text"><BrandName />.</em>
               <br />
               Take control of your screen.
             </h1>
 
             <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-ink-muted md:text-[17px]">
-              Install Guardian, configure your protection settings and
+              Install Parhez, configure your protection settings and
               choose how you want to manage apps and websites on your device.
             </p>
           </Reveal>
@@ -200,7 +201,7 @@ function DownloadPage() {
             </h2>
 
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted">
-              Guardian uses Android permissions to enforce the features
+              Parhez uses Android permissions to enforce the features
               you enable. Each permission serves a specific purpose
               on your device.
             </p>
@@ -249,7 +250,7 @@ function DownloadPage() {
               </h2>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink-muted">
                 Find guidance for permissions, passwords and
-                Guardian's protection features in the FAQ.
+                Parhez's protection features in the FAQ.
               </p>
             </div>
 

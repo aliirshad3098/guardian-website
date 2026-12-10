@@ -41,7 +41,7 @@ export function CtaSection() {
             />
           </svg>
           <div className="absolute left-1/2 top-10 z-10 w-[230px] -translate-x-1/2">
-            <PhoneMockup src={homeShot} alt="Guardian home screen showing protection active" rotateY={0} rotateX={0} finish="frame" />
+            <PhoneMockup src={homeShot} alt="Parhez home screen showing protection active" rotateY={0} rotateX={0} finish="frame" />
           </div>
         </div>
 
@@ -53,7 +53,7 @@ export function CtaSection() {
             is just a download away.
           </h2>
           <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-white/70">
-            Guardian is free for users in Pakistan. Install it in minutes, no account needed.
+            Parhez is free for users in Pakistan. Install it in minutes, no account needed.
           </p>
           <div className="mt-9">
             <Link

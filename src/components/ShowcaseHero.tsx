@@ -1,13 +1,14 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
+import { BrandName } from "@/components/BrandName";
 import { PhoneMockup } from "@/components/PhoneMockup";
 
 import homeShot from "@/assets/home.jpg";
 import partnerShot from "@/assets/partner.jpg";
 import statsShot from "@/assets/stats.jpg";
 
-const LEAD_WORDS = ["The", "habit", "you", "want", "to", "quit", "is", "the", "one"];
-const EMPHASIS_WORDS = ["Guardian", "is", "built", "to", "stop."];
+const LEAD_WORDS = ["Some", "habits", "need", "more", "than", "willpower."];
+const EMPHASIS_WORDS = ["They", "need", "Parhez."];
 
 const ROW_A = ["Quiet", "Block", "Focus", "Quiet", "Block", "Focus", "Quiet", "Block", "Focus"];
 const ROW_B = ["Reels", "Partner", "Fortress", "Reels", "Partner", "Fortress", "Reels", "Partner", "Fortress"];
@@ -15,19 +16,19 @@ const ROW_B = ["Reels", "Partner", "Fortress", "Reels", "Partner", "Fortress", "
 const PHONES = [
   {
     src: homeShot,
-    alt: "Guardian home screen showing protection active and a clean streak",
+    alt: "Parhez home screen showing protection active and a clean streak",
     width: "w-[170px] md:w-[210px]",
     turn: 0,
   },
   {
     src: partnerShot,
-    alt: "Guardian Partner app showing protection status and pending approval requests",
+    alt: "Parhez Partner app showing protection status and pending approval requests",
     width: "w-[200px] md:w-[250px]",
     turn: 0,
   },
   {
     src: statsShot,
-    alt: "Guardian statistics screen showing weekly blocking activity",
+    alt: "Parhez statistics screen showing weekly blocking activity",
     width: "w-[170px] md:w-[210px]",
     turn: 0,
   },
@@ -98,27 +99,35 @@ export function ShowcaseHero() {
               </span>
             </span>
           ))}{" "}
-          {EMPHASIS_WORDS.map((word, i) => {
-            const index = LEAD_WORDS.length + i;
-            return (
-              <span key={word}>
-                {i > 0 && " "}
-                <span
-                  className="word-rise inline-block text-accent"
-                  style={{ animationDelay: `${index * 70}ms` }}
-                >
-                  {word}
+          <span className="block">
+            {EMPHASIS_WORDS.map((word, i) => {
+              const index = LEAD_WORDS.length + i;
+              return (
+                <span key={word}>
+                  {i > 0 && " "}
+                  <span
+                    className="word-rise inline-block text-accent"
+                    style={{ animationDelay: `${index * 70}ms` }}
+                  >
+                    {word === "Parhez." ? (
+                      <>
+                        <BrandName />.
+                      </>
+                    ) : (
+                      word
+                    )}
+                  </span>
                 </span>
-              </span>
-            );
-          })}
+              );
+            })}
+          </span>
         </h1>
 
         <p
           className="word-rise mx-auto mt-7 max-w-xl text-[17px] leading-relaxed text-ink-muted md:text-[19px]"
           style={{ animationDelay: "750ms" }}
         >
-          Guardian filters adult content, blocks distracting apps and reels, and turns protection on
+          Parhez filters adult content, blocks distracting apps and reels, and turns protection on
           by schedule. It understands English, Urdu and Roman Urdu, and nothing leaves your device.
         </p>
 

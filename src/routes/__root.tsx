@@ -16,20 +16,20 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ThemeToggle } from "../components/ThemeToggle";
 
-function Wordmark() {
+/** `tagline` adds "Take control back"; it needs the larger size to be readable. */
+function Wordmark({ tagline = false }: { tagline?: boolean }) {
   return (
-    <Link to="/" className="group flex items-center gap-2.5">
-      <img
-        src="/logo.png"
-        alt="Guardian logo"
-        width={34}
-        height={34}
-        className="size-[34px] rounded-[9px] transition-transform duration-300 group-hover:-translate-y-px"
-      />
-      <span className="flex items-baseline gap-1.5">
-        <span className="font-display text-[18px] font-semibold tracking-[-0.02em] text-ink">Guardian</span>
-        <span className="text-[12px] font-medium text-ink-faint">PK</span>
-      </span>
+    <Link to="/" aria-label="Parhez home" className="group flex shrink-0 items-center">
+      {(["light", "dark"] as const).map((theme) => (
+        <img
+          key={theme}
+          src={`/parhez-logo-${tagline ? "tagline-" : ""}${theme}.svg`}
+          alt=""
+          width={tagline ? 292 : 146}
+          height={tagline ? 72 : 36}
+          className={`wordmark-${theme} ${tagline ? "h-[72px] max-[339px]:h-14" : "h-9 max-[319px]:h-6"} w-auto max-w-none transition-transform duration-300 group-hover:-translate-y-px`}
+        />
+      ))}
     </Link>
   );
 }
@@ -74,7 +74,7 @@ function SiteNav() {
         <div className="flex shrink-0 items-center justify-self-end gap-3">
           <ThemeToggle />
           <Link to="/download" className="btn-primary hidden sm:inline-flex">
-            Get Guardian
+            Get Parhez
           </Link>
           <button
             type="button"
@@ -105,7 +105,7 @@ function SiteNav() {
               </Link>
             ))}
             <Link to="/download" onClick={() => setOpen(false)} className="btn-primary mt-1 self-start">
-              Get Guardian
+              Get Parhez
             </Link>
           </div>
         </div>
@@ -128,7 +128,7 @@ function SiteFooter() {
     <footer className="border-t border-line py-12">
       <div className="mx-auto max-w-[1180px] px-5 md:px-8">
         <div className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
-          <Wordmark />
+          <Wordmark tagline />
 
           <nav
             aria-label="Footer"
@@ -246,7 +246,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Guardian PK" },
+      { property: "og:site_name", content: "Parhez" },
       { property: "og:image", content: "https://guardian.pk/og-image.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },

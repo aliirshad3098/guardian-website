@@ -2,8 +2,8 @@ import { Reveal } from "@/components/Reveal";
 
 export const faqs = [
   {
-    q: "Does Guardian collect my data?",
-    a: "Search checks and classification run on your phone. Guardian does not upload your browsing history, and your activity is not sold or shared.",
+    q: "Does Parhez collect my data?",
+    a: "Search checks and classification run on your phone. Parhez does not upload your browsing history, and your activity is not sold or shared.",
   },
   {
     q: "Will it block sites I actually need?",
@@ -15,7 +15,7 @@ export const faqs = [
   },
   {
     q: "What if I forget my password?",
-    a: "Guardian includes protections against repeated incorrect attempts. Set up your recovery and decoy options before relying on a locked configuration.",
+    a: "Parhez includes protections against repeated incorrect attempts. Set up your recovery and decoy options before relying on a locked configuration.",
   },
   {
     q: "Does it work offline?",
@@ -34,12 +34,12 @@ export const faqs = [
     a: "It aims to block short-video feeds inside supported apps while leaving other app functions available where supported.",
   },
   {
-    q: "Why does Guardian need VPN and accessibility permissions?",
+    q: "Why does Parhez need VPN and accessibility permissions?",
     a: "The local VPN supports domain filtering. Accessibility helps check supported address bars and search fields on-device. Both permissions are explained so you can make an informed choice.",
   },
   {
     q: "Is there a cost?",
-    a: "Guardian is free for users in Pakistan. Check the download page for current availability and installation requirements.",
+    a: "Parhez is free for users in Pakistan. Check the download page for current availability and installation requirements.",
   },
 ];
 
@@ -58,7 +58,7 @@ export function FaqSection() {
             </h2>
 
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ink-muted">
-              Straightforward answers about how Guardian works.
+              Straightforward answers about how Parhez works.
             </p>
           </Reveal>
 
