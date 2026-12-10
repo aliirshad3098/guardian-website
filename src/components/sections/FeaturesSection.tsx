@@ -253,7 +253,7 @@ export function FeaturesSection() {
                     rotateY={0}
                     rotateX={0}
                     finish="frame"
-                    screenFill={s.image === fortressShot ? "#0f1827" : s.image === pairingShot ? "#f6f5f1" : "#ffffff"}
+                    screenFill={s.image === pairingShot ? "#f6f5f1" : "#ffffff"}
                     floatDelay={s.reverse ? "1.2s" : "0s"}
                   />
                   </div>
