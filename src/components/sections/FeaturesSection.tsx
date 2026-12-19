@@ -28,9 +28,9 @@ const sections = [
     title: "Accountability partner",
     body: "Pair with someone you trust. They get a separate partner view showing whether protection is on and any request to change it. They never see your searches or browsing history.",
     points: [
-      "Simple pairing code, no accounts to manage",
+      "Simple pairing code to connect",
       "Partner approves changes to protection",
-      "Status only, activity is never shared",
+      "Sees status and block counts, never sites or searches",
     ],
     image: pairingShot,
     alt: "Parhez partner pairing screen with a pairing code",
@@ -91,10 +91,10 @@ const sections = [
 const grid = [
   {
     title: "On-device AI",
-    body: "Search intent classified locally in English, Urdu and Roman Urdu. Nothing is uploaded.",
+    body: "Search intent classified locally in English, Urdu and Roman Urdu, on your phone.",
   },
   {
-    title: "4.6M domain blocklist",
+    title: "4.9M domain blocklist",
     body: "Stored on your phone after first download, so filtering keeps working offline.",
   },
   {

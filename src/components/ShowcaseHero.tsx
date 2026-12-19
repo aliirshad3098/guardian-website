@@ -128,7 +128,7 @@ export function ShowcaseHero() {
           style={{ animationDelay: "750ms" }}
         >
           Parhez filters adult content, blocks distracting apps and reels, and turns protection on
-          by schedule. It understands English, Urdu and Roman Urdu, and nothing leaves your device.
+          by schedule. It understands English, Urdu and Roman Urdu, and we never collect your browsing history.
         </p>
 
         <div

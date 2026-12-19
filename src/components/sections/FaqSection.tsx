@@ -3,7 +3,7 @@ import { Reveal } from "@/components/Reveal";
 export const faqs = [
   {
     q: "Does Parhez collect my data?",
-    a: "Search checks and classification run on your phone. Parhez does not upload your browsing history, and your activity is not sold or shared.",
+    a: "We do not collect your browsing or search history, and we never sell your data. Searches are checked on your phone. If a site is not on our list, only its name may be checked with Cloudflare's family filter. If you connect a partner, your protection status is stored so they can see it. The privacy policy has the details.",
   },
   {
     q: "Will it block sites I actually need?",

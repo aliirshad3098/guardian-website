@@ -1,25 +1,27 @@
 import { Reveal } from "@/components/Reveal";
 
 const onPhone = [
-  "Your browsing and search history",
+  "Your full browsing and search history",
   "The AI model that classifies searches",
-  "The 4.6M domain blocklist",
+  "The 4.9M domain blocklist",
   "Your password, decoy password and Fortress lock",
-  "Streaks, blocked-attempt counts and activity times",
+  "Your streaks and stats, unless you connect a partner",
 ];
 
 const neverLeaves = [
-  "No search text is uploaded, ever",
-  "No browsing history is stored on a server",
+  "We never collect what you search for",
+  "We never store your browsing history on a server",
   "No ads, no trackers, no analytics on your activity",
   "No account required for core protection",
-  "Nothing sold or shared with third parties",
+  "We never sell your data",
 ];
 
 const partnerSees = [
   { yes: true, t: "Whether protection is currently on" },
   { yes: true, t: "Requests to disable or change protection" },
   { yes: true, t: "Tamper or uninstall attempts" },
+  { yes: true, t: "How many blocks happened, and when" },
+  { yes: true, t: "The names of installed apps, to set limits" },
   { yes: false, t: "The sites you visit" },
   { yes: false, t: "What you searched for" },
   { yes: false, t: "Anything typed inside other apps" },
