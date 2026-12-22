@@ -1,6 +1,14 @@
 @import "tailwindcss";
 
 /* Self-hosted Inter (subset, Latin). Replaces the Google Fonts request. */
+/* Urdu headings on the home page only (subset to those few words). */
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("/fonts/nastaliq-sub.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: "Inter";
   src: url("/fonts/inter-400.woff") format("woff");
@@ -58,8 +66,23 @@
   display: block;
 }
 
-/* Phone frames are photos of a light phone; dim them a little on the dark theme. */
-[data-theme="dark"] .phone-frame {
+/* App screenshots come in a light and a dark version; show the one for the theme. */
+.theme-dark,
+[data-theme="dark"] .theme-light {
+  display: none;
+}
+[data-theme="dark"] .theme-dark {
+  display: block;
+}
+.shot-screen {
+  background: var(--fill-l);
+}
+[data-theme="dark"] .shot-screen {
+  background: var(--fill-d);
+}
+
+/* Phone frames are photos of a light phone; dim the frame (not the screen) on the dark theme. */
+[data-theme="dark"] .phone-frame .frame-img {
   filter: brightness(0.8) contrast(0.96);
 }
 
@@ -353,4 +376,127 @@ h2 em {
 }
 .marquee span {
   padding-right: 0.3em;
+}
+/* Urdu text, written in Nastaliq; it needs extra line height. */
+.urdu {
+  font-family: "Noto Nastaliq Urdu", serif;
+  line-height: 2;
+  font-weight: 400;
+}
+
+/* A screenshot that was just swapped (Insights tabs, language switch) fades in. */
+.swap-in {
+  animation: swap-in 0.45s ease-out;
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swap-in {
+    animation: none;
+  }
+}
+
+/* Insights tabs: the same look as the How it works nav (number, label, line that fills). */
+.insights-nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.insights-nav::-webkit-scrollbar {
+  display: none;
+}
+.insights-nav button {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 12px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  transition: color 0.4s;
+}
+.insights-nav button span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+.insights-nav button.on {
+  color: var(--ink);
+}
+.insights-nav button.on span {
+  color: var(--accent);
+}
+.insights-nav button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.insights-nav button i {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.insights-nav button i b {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  animation: insight-fill 6s linear forwards;
+}
+@keyframes insight-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .insights-nav button i b {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 640px) {
+  .insights-nav {
+    flex-wrap: nowrap;
+    width: calc(100% + 40px);
+    justify-content: flex-start;
+    margin-inline: -20px;
+    padding-inline: 12px;
+  }
+}
+@media (min-width: 768px) {
+  .insights-nav {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .insights-nav button {
+    padding-inline: 9px;
+    font-size: 13.5px;
+    gap: 6px;
+  }
+  .insights-nav button i {
+    left: 9px;
+    right: 9px;
+  }
 }

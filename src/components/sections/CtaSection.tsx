@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PhoneMockup } from "@/components/PhoneMockup";
-import homeShot from "@/assets/home.jpg";
+import { shots } from "@/assets/shots";
 
 /**
  * Closing call to action. The zig-zag graphic sits on the back layer and the phone
@@ -41,7 +41,7 @@ export function CtaSection() {
             />
           </svg>
           <div className="absolute left-1/2 top-10 z-10 w-[230px] -translate-x-1/2">
-            <PhoneMockup src={homeShot} alt="Parhez home screen showing protection active" rotateY={0} rotateX={0} finish="frame" />
+            <PhoneMockup shot={shots.home} alt="Parhez home screen showing protection active" rotateY={0} rotateX={0} finish="frame" />
           </div>
         </div>
 

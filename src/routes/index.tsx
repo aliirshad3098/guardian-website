@@ -64,7 +64,7 @@ const facts: { n: number | string; decimals?: number; suffix?: string; l: string
 const highlights = [
   {
     title: "Fortress Mode",
-    body: "Time-locks your own password for a set number of days. It is auto-generated, so you can't recall it in a weak moment.",
+    body: "Locks your protection settings for 3 to 30 days. There is no early unlock, so a weak moment can't undo a good decision.",
     span: "md:col-span-2",
   },
   {

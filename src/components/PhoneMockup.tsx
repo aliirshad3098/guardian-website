@@ -1,11 +1,15 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import phoneFrame from "@/assets/phone-frame.png";
+import type { Shot } from "@/assets/shots";
 
 type Chip = { label: string; className: string };
 
 type Props = {
-  src: string;
+  /** One screenshot for both themes. Use `shot` instead to follow the site theme. */
+  src?: string;
+  /** A light and a dark screenshot; the one matching the site theme is shown. */
+  shot?: Shot;
   alt: string;
   /** Turn around the vertical axis, in degrees. 0 = flat/front-facing. */
   rotateY?: number;
@@ -49,6 +53,7 @@ const SIDE_KEY_STYLE_R = {
  */
 export function PhoneMockup({
   src,
+  shot,
   alt,
   rotateY = 0,
   rotateX = 0,
@@ -80,24 +85,44 @@ export function PhoneMockup({
           {finish === "frame" ? (
             <div className="phone-frame relative w-full" style={{ aspectRatio: "383 / 800" }}>
               <div
-                className="absolute overflow-hidden"
-                style={{ ...FRAME_SCREEN, borderRadius: "13% / 6%", background: screenFill }}
+                className={`absolute overflow-hidden ${shot ? "shot-screen" : ""}`}
+                style={{
+                  ...FRAME_SCREEN,
+                  borderRadius: "13% / 6%",
+                  ...(shot
+                    ? ({ "--fill-l": shot.fillLight, "--fill-d": shot.fillDark } as CSSProperties)
+                    : { background: screenFill }),
+                }}
               >
                 {/* Screenshots end in an 80px Android nav bar (720 x 1612); show the app
-                    part only, full width, and let a white gesture area fill the rest. */}
+                    part only, full width, and let a gesture area in the app's colour fill the rest. */}
                 <div className="absolute inset-x-0 top-0 overflow-hidden" style={{ aspectRatio: "720 / 1532" }}>
-                  <img
-                    src={src}
-                    alt={alt}
-                    loading="lazy"
-                    draggable={false}
-                    className="pointer-events-none block w-full select-none"
-                  />
+                  {shot ? (
+                    <>
+                      <img src={shot.light} alt={alt} loading="lazy" draggable={false} className="theme-light pointer-events-none block w-full select-none" />
+                      <img src={shot.dark} alt={alt} loading="lazy" draggable={false} className="theme-dark pointer-events-none w-full select-none" />
+                    </>
+                  ) : (
+                    <img
+                      src={src}
+                      alt={alt}
+                      loading="lazy"
+                      draggable={false}
+                      className="pointer-events-none block w-full select-none"
+                    />
+                  )}
                 </div>
-                <span
-                  aria-hidden
-                  className={`absolute bottom-[1.3%] left-1/2 h-[3px] w-[32%] -translate-x-1/2 rounded-full ${isDark(screenFill) ? "bg-white/70" : "bg-black/70"}`}
-                />
+                {shot ? (
+                  <>
+                    <span aria-hidden className={`theme-light absolute bottom-[1.3%] left-1/2 h-[3px] w-[32%] -translate-x-1/2 rounded-full ${isDark(shot.fillLight) ? "bg-white/70" : "bg-black/70"}`} />
+                    <span aria-hidden className={`theme-dark absolute bottom-[1.3%] left-1/2 h-[3px] w-[32%] -translate-x-1/2 rounded-full ${isDark(shot.fillDark) ? "bg-white/70" : "bg-black/70"}`} />
+                  </>
+                ) : (
+                  <span
+                    aria-hidden
+                    className={`absolute bottom-[1.3%] left-1/2 h-[3px] w-[32%] -translate-x-1/2 rounded-full ${isDark(screenFill) ? "bg-white/70" : "bg-black/70"}`}
+                  />
+                )}
                 {/* glass highlight; on a turned phone the far side is a little darker */}
                 <div
                   aria-hidden
@@ -119,7 +144,7 @@ export function PhoneMockup({
                 alt=""
                 aria-hidden
                 draggable={false}
-                className="pointer-events-none absolute inset-0 h-full w-full select-none"
+                className="frame-img pointer-events-none absolute inset-0 h-full w-full select-none"
                 style={{
                   filter:
                     "drop-shadow(0 0 1px rgba(15,23,42,0.22))",

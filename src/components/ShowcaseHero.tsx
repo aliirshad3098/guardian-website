@@ -3,9 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { BrandName } from "@/components/BrandName";
 import { PhoneMockup } from "@/components/PhoneMockup";
 
-import homeShot from "@/assets/home.jpg";
-import partnerShot from "@/assets/partner.jpg";
-import statsShot from "@/assets/stats.jpg";
+import { shots } from "@/assets/shots";
 
 const LEAD_WORDS = ["Some", "habits", "need", "more", "than", "willpower."];
 const EMPHASIS_WORDS = ["They", "need", "Parhez."];
@@ -15,20 +13,20 @@ const ROW_B = ["Reels", "Partner", "Fortress", "Reels", "Partner", "Fortress", "
 
 const PHONES = [
   {
-    src: homeShot,
-    alt: "Parhez home screen showing protection active and a clean streak",
+    shot: shots.home,
+    alt: "Parhez home screen showing protection on, clean days and the partner card",
     width: "w-[170px] md:w-[210px]",
     turn: 0,
   },
   {
-    src: partnerShot,
-    alt: "Parhez Partner app showing protection status and pending approval requests",
+    shot: shots.pHome,
+    alt: "Parhez Partner app showing that protection is on and no requests are waiting",
     width: "w-[200px] md:w-[250px]",
     turn: 0,
   },
   {
-    src: statsShot,
-    alt: "Parhez statistics screen showing weekly blocking activity",
+    shot: shots.overview,
+    alt: "Parhez Insights screen showing clean days in a row and blocks this week",
     width: "w-[170px] md:w-[210px]",
     turn: 0,
   },
@@ -128,7 +126,7 @@ export function ShowcaseHero() {
           style={{ animationDelay: "750ms" }}
         >
           Parhez filters adult content, blocks distracting apps and reels, and turns protection on
-          by schedule. It understands English, Urdu and Roman Urdu, and we never collect your browsing history.
+          by schedule. The whole app works in English and Urdu, and we never collect your browsing history.
         </p>
 
         <div
@@ -158,7 +156,7 @@ export function ShowcaseHero() {
                 style={{ animationDelay: `${1000 + i * 150}ms` }}
               >
                 <PhoneMockup
-                  src={phone.src}
+                  shot={phone.shot}
                   alt={phone.alt}
                   rotateY={phone.turn}
                   rotateX={0}
