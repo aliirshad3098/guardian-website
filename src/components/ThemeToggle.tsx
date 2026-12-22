@@ -12,6 +12,32 @@ export function ThemeToggle() {
     document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
   }, []);
 
+  // Screenshots come in a light and a dark <img>, side by side. The hidden one is
+  // lazy and display:none, so the browser would only fetch it after a theme switch,
+  // leaving a blank phone for a moment. Once a visible one loads, fetch its twin too.
+  useEffect(() => {
+    const twinOf = (img: HTMLImageElement) => {
+      const other = img.classList.contains("theme-light") ? "theme-dark" : "theme-light";
+      const sib = [img.nextElementSibling, img.previousElementSibling].find(
+        (el) => el instanceof HTMLImageElement && el.classList.contains(other),
+      );
+      return sib as HTMLImageElement | undefined;
+    };
+    const warm = (img: HTMLImageElement) => {
+      const twin = twinOf(img);
+      if (twin && twin.loading === "lazy") twin.loading = "eager";
+    };
+    const onLoad = (e: Event) => {
+      const t = e.target;
+      if (t instanceof HTMLImageElement && (t.classList.contains("theme-light") || t.classList.contains("theme-dark"))) warm(t);
+    };
+    document.addEventListener("load", onLoad, true);
+    document
+      .querySelectorAll<HTMLImageElement>("img.theme-light, img.theme-dark")
+      .forEach((img) => img.complete && img.naturalWidth > 0 && warm(img));
+    return () => document.removeEventListener("load", onLoad, true);
+  }, []);
+
   function toggle() {
     const next = !dark;
     setDark(next);
