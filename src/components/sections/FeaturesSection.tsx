@@ -153,7 +153,7 @@ const grid = [
   },
   {
     title: "Tamper resistance",
-    body: "Uninstall and force-stop attempts are detected and reported to your partner.",
+    body: "Turning off protection or its permissions, and repeated attempts to remove it, are reported to your partner.",
   },
 ];
 

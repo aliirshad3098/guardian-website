@@ -1,29 +1,34 @@
-# Welcome to your Lovable project
+# Parhez website
 
-This project was built with [Lovable](https://lovable.dev).
+The website for Parhez, an Android app that blocks adult content, and Parhez Partner, the app for
+the person who keeps the user accountable. It lives at https://guardian.pk.
 
-## Build with Lovable
+Pages: home (`/`), download (`/download`), privacy policy (`/privacy`) and terms of use (`/terms`).
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Run it on your computer
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm: [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
 
+`npm run build` makes the production build. Run it before every push: a failed build means the
+site does not update.
+
+## Where things are
+
+- `src/routes/`: one file per page. `__root.tsx` holds the header, footer and theme script.
+- `src/components/sections/`: the parts of the home page.
+- `src/assets/shots/`: app screenshots, each in a light and a dark version. The site shows the one
+  that matches its theme. `index.ts` in that folder is made by a script, not by hand.
+- `public/`: logos, icons and the self-hosted fonts.
+
+## Publishing
+
+Pushing to `main` on GitHub publishes the site through Vercel within a minute or two.
+
 ## Built with
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+TanStack Start, React, TypeScript, Tailwind CSS and Vite.
